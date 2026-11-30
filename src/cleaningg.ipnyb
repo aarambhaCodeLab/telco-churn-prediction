@@ -1,1 +1,13 @@
+#Looping each step to see if there exist any blank space between numbers
+l1 = [len(i.split()) for i in data['TotalCharges']] # 
+l2 = [i for i in range(len(l1)) if l1[i] != 1]
+print('Index Positions with empty spaces : ',*l2)
 
+for i in l2:
+    data.loc[i,'TotalCharges'] = data.loc[(i-1),'TotalCharges']
+
+#Changing datatype to float
+data['TotalCharges'] = data['TotalCharges'].astype(float)
+
+#Dropping customerID
+data.drop(columns = ['customerID'], inplace = True)
